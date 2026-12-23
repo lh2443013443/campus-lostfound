@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园拾遗 · 校园失物招领服务平台</title>
+<meta name="description" content="校园拾遗是面向师生的校园失物招领平台，支持失物登记、招领发布、分类检索与线下核验。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader"></header>
+
+<!-- 英雄区 -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-head">
+      <div class="hero-tag">免费登记 · 当面核验 · 公益服务</div>
+      <h1>让遗失的物品，回到该去的地方</h1>
+      <p class="hero-sub">校园卡、钥匙、耳机、教材……在这里发布寻物或招领信息，按地点与时间快速检索，与拾获者或失主安全对接。</p>
+
+      <form class="hero-search" id="heroSearch" onsubmit="return false;">
+        <select id="heroScope" aria-label="搜索范围">
+          <option value="all">全部信息</option>
+          <option value="found">招领启事</option>
+          <option value="lost">寻物启事</option>
+        </select>
+        <input id="heroKeyword" type="text" placeholder="搜索物品名称、地点或特征，例如：校园卡、图书馆、耳机" autocomplete="off">
+        <button class="btn btn-accent" id="heroSearchBtn" type="submit">搜索</button>
+      </form>
+
+      <div class="hot-words">
+        <span>热门搜索：</span>
+        <a href="list.html?q=校园一卡通">校园一卡通</a>
+        <a href="list.html?q=耳机">耳机</a>
+        <a href="list.html?q=钥匙">钥匙</a>
+        <a href="list.html?q=图书馆">图书馆</a>
+        <a href="list.html?q=保温杯">保温杯</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 统计概览 -->
+<div class="stats-wrap">
+  <div class="container">
+    <div class="stats" id="statsBar">
+      <div class="stat"><b>—</b><span>累计登记信息</span></div>
+      <div class="stat"><b>—</b><span>已找回 / 已归还</span></div>
+      <div class="stat"><b>—</b><span>今日新增</span></div>
+      <div class="stat"><b>—</b><span>认领完成率</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 分类查找 -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-title">按物品分类查找</div>
+        <div class="section-desc">选择分类，快速缩小查找范围</div>
+      </div>
+      <a class="section-more" href="list.html">查看全部信息 →</a>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- 最新招领 -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-title">最新招领</div>
+        <div class="section-desc">拾获者已登记，等待失主认领</div>
+      </div>
+      <a class="section-more" href="list.html?type=found">查看全部招领 →</a>
+    </div>
+    <div class="card-grid" id="foundGrid"></div>
+  </div>
+</section>
+
+<!-- 最新寻物 -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-title">最新寻物</div>
+        <div class="section-desc">失主正在寻找，若你看到请联系</div>
+      </div>
+      <a class="section-more" href="list.html?type=lost">查看全部寻物 →</a>
+    </div>
+    <div class="card-grid" id="lostGrid"></div>
+  </div>
+</section>
+
+<!-- 认领流程 -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-title">四步完成认领</div>
+        <div class="section-desc">线上登记、线下核验，全程免费</div>
+      </div>
+      <a class="section-more" href="help.html">查看帮助中心 →</a>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="no">1</div><b>检索信息</b><p>按关键词、分类或地点查找，确认物品特征是否一致。</p></div>
+      <div class="step"><div class="no">2</div><b>提交申请</b><p>在详情页填写姓名、学号后四位与物品细节，提交核验申请。</p></div>
+      <div class="step"><div class="no">3</div><b>当面核验</b><p>按指引到指定服务点，说明物品独有细节，由工作人员核对。</p></div>
+      <div class="step"><div class="no">4</div><b>登记归还</b><p>核验通过后签字领取，平台同步标记为已归还。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 公告与安全提示 -->
+<section class="section">
+  <div class="container">
+    <div class="detail-layout" style="grid-template-columns:minmax(0,1fr) 360px">
+      <div class="panel side-card">
+        <div class="side-title">📢 平台公告</div>
+        <ul class="notice-list" id="noticeList"></ul>
+      </div>
+      <div class="panel side-card">
+        <div class="side-title">🛡️ 安全提示</div>
+        <ul class="tips">
+          <li>平台所有登记、保管与认领均免费，不收取押金或手续费。</li>
+          <li>认领时请说明物品独有细节，工作人员核实后当面交还。</li>
+          <li>证件类物品需本人出示有效证件，不接受代领。</li>
+          <li>请勿向陌生人透露短信验证码或提前转账。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

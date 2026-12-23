@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信息广场 · 校园拾遗</title>
+<meta name="description" content="按类型、分类、地点与时间筛选校园失物招领信息，快速找到需要的那一条。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>失物招领信息广场</h1>
+    <p>按类型、分类、地点与时间筛选，快速找到你需要的那条信息</p>
+  </div>
+</section>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="index.html">首页</a><span>/</span><span>信息广场</span>
+  </nav>
+
+  <!-- 筛选面板 -->
+  <div class="filter-panel">
+    <div class="search-row">
+      <div class="search-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="kwInput" type="text" placeholder="输入物品名称、特征、地点或编号，例如：黑框眼镜、三教" autocomplete="off">
+      </div>
+      <button class="btn btn-primary" id="searchBtn">搜索</button>
+      <button class="btn btn-ghost" id="resetBtn">重置筛选</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="seg" id="typeSeg">
+        <button data-type="all" class="on">全部</button>
+        <button data-type="found">招领启事</button>
+        <button data-type="lost">寻物启事</button>
+      </div>
+
+      <label class="filter-item">物品分类
+        <select id="categorySelect"><option value="all">全部分类</option></select>
+      </label>
+      <label class="filter-item">发生地点
+        <select id="locationSelect"><option value="all">全部地点</option></select>
+      </label>
+      <label class="filter-item">状态
+        <select id="statusSelect">
+          <option value="all">全部状态</option>
+          <option value="pending">待认领</option>
+          <option value="resolved">已找回 / 已归还</option>
+        </select>
+      </label>
+      <label class="filter-item">排序
+        <select id="sortSelect">
+          <option value="latest">最新发布</option>
+          <option value="oldest">最早发布</option>
+          <option value="views">最多浏览</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <span>共找到 <b id="resultCount">0</b> 条信息</span>
+    <a class="section-more" href="publish.html">没有找到？发布一条启事 →</a>
+  </div>
+
+  <div class="card-grid" id="resultGrid"></div>
+  <div class="pager" id="pager"></div>
+</div>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/list.js"></script>
+</body>
+</html>

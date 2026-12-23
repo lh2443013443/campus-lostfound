@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信息详情 · 校园拾遗</title>
+<meta name="description" content="查看失物招领信息详情，核对物品特征并提交认领申请。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>信息详情</h1>
+    <p>核对物品细节，按提示完成认领与交接</p>
+  </div>
+</section>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="index.html">首页</a><span>/</span>
+    <a href="list.html">信息广场</a><span>/</span>
+    <span>信息详情</span>
+  </nav>
+
+  <div id="detailRoot">
+    <div class="detail-layout">
+      <div class="panel">
+        <div class="detail-media"><img id="dImage" src="img/card.svg" alt="物品插画"></div>
+        <div class="detail-main-body">
+          <div class="tag-row" id="dTags"></div>
+          <h1 class="detail-title" id="dTitle">正在加载…</h1>
+          <dl class="meta-table" id="dMeta"></dl>
+          <h2 class="block-title">详细描述</h2>
+          <p class="prose" id="dDesc"></p>
+          <h2 class="block-title">物品特征（认领核验关键）</h2>
+          <div class="feature-list" id="dFeatures"></div>
+          <h2 class="block-title">核验与交接提示</h2>
+          <p class="prose" id="dVerify"></p>
+        </div>
+      </div>
+
+      <aside id="dSide"></aside>
+    </div>
+
+    <section class="similar-section">
+      <div class="section-head">
+        <div>
+          <div class="section-title">相似信息推荐</div>
+          <div class="section-desc">同分类或同地点的其他记录</div>
+        </div>
+        <a class="section-more" href="list.html">浏览全部信息 →</a>
+      </div>
+      <div class="card-grid cols-3" id="similarGrid"></div>
+    </section>
+  </div>
+
+  <div id="notFound" class="hidden" style="padding:40px 0 10px">
+    <div class="empty">
+      <span class="emoji">🗂️</span>
+      <b>没有找到这条信息</b>
+      <p class="small">信息编号可能有误，或该记录已被发布者删除。</p>
+      <p style="margin-top:18px"><a class="btn btn-primary" href="list.html">返回信息广场</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- 认领申请弹窗 -->
+<div class="modal-mask" id="claimMask">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <b>提交认领申请</b>
+        <span>请填写可核验的信息，工作人员会与你联系</span>
+      </div>
+      <button class="modal-close" type="button" id="claimClose" aria-label="关闭">×</button>
+    </div>
+    <form id="claimForm" novalidate>
+      <div class="modal-body">
+        <div class="notice-box">
+          认领全程免费。请填写物品的独有细节（如贴纸、划痕、内含物），模糊描述将无法通过核验。
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cName">姓名 <em>*</em></label>
+            <input class="input" id="cName" type="text" placeholder="例：李同学" autocomplete="off">
+            <div class="field-error" data-for="cName">请填写姓名</div>
+          </div>
+          <div class="field">
+            <label for="cNo">学号后四位 <em>*</em></label>
+            <input class="input" id="cNo" type="text" maxlength="4" placeholder="例：4821" autocomplete="off">
+            <div class="field-error" data-for="cNo">请填写 4 位数字学号</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cPhone">联系电话 <em>*</em></label>
+          <input class="input" id="cPhone" type="text" placeholder="例：138****6621 或 内线 8216" autocomplete="off">
+          <div class="field-error" data-for="cPhone">请填写可联系的电话</div>
+        </div>
+        <div class="field">
+          <label for="cDetail">物品细节说明 <em>*</em></label>
+          <textarea class="textarea" id="cDetail" placeholder="请描述只有失主才知道的细节，例如：卡套内夹着一张借书凭条、耳机盒内侧贴有社团贴纸"></textarea>
+          <div class="field-error" data-for="cDetail">请补充物品细节，至少 6 个字</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-line" type="button" id="claimCancel">取消</button>
+        <button class="btn btn-primary" type="submit">提交申请</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>

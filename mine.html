@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的记录 · 校园拾遗</title>
+<meta name="description" content="管理我发布的失物招领信息、认领申请与收藏记录。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>我的记录</h1>
+    <p>管理我发布的信息、认领申请与收藏</p>
+  </div>
+</section>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="index.html">首页</a><span>/</span><span>我的记录</span>
+  </nav>
+
+  <div class="tabs" id="mineTabs">
+    <button data-tab="published" class="on">我发布的<em id="countPublished">0</em></button>
+    <button data-tab="claims">我的认领<em id="countClaims">0</em></button>
+    <button data-tab="favorites">我的收藏<em id="countFav">0</em></button>
+  </div>
+
+  <div id="recordList"></div>
+</div>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/mine.js"></script>
+</body>
+</html>

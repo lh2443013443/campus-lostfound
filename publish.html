@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发布信息 · 校园拾遗</title>
+<meta name="description" content="发布校园招领或寻物启事，填写物品特征、地点与联系方式，实时预览卡片效果。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>发布失物招领信息</h1>
+    <p>信息填写越具体，越容易找到失主或拾获者。发布全程免费</p>
+  </div>
+</section>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="index.html">首页</a><span>/</span><span>发布信息</span>
+  </nav>
+
+  <div class="publish-layout">
+    <!-- 表单 -->
+    <div class="panel form-card">
+      <form id="publishForm" novalidate>
+        <div class="type-switch" id="typeSwitch">
+          <button class="type-option on" type="button" data-type="found">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.4 8-4.4M12 11.6v9.6"/></svg></span>
+            <span><b>我捡到了东西（招领）</b><span>登记拾获物品，帮助失主找回</span></span>
+          </button>
+          <button class="type-option" type="button" data-type="lost">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></span>
+            <span><b>我丢了东西（寻物）</b><span>发布丢失信息，请拾到者联系</span></span>
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="fTitle">物品名称 / 信息标题 <em>*</em></label>
+          <input class="input" id="fTitle" type="text" maxlength="60" placeholder="例如：拾获蓝色卡套校园一卡通 / 丢失黑色折叠伞" autocomplete="off">
+          <div class="field-error" data-for="fTitle">请填写标题，至少 4 个字</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fCategory">物品分类 <em>*</em></label>
+            <select class="select" id="fCategory"></select>
+            <div class="field-error" data-for="fCategory">请选择物品分类</div>
+          </div>
+          <div class="field">
+            <label for="fTime">拾获 / 丢失时间 <em>*</em></label>
+            <input class="input" id="fTime" type="datetime-local">
+            <div class="field-error" data-for="fTime">请选择发生时间</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fLocation">发生地点 <em>*</em></label>
+            <select class="select" id="fLocation"></select>
+            <div class="field-error" data-for="fLocation">请选择发生地点</div>
+          </div>
+          <div class="field">
+            <label for="fDetailLocation">详细位置</label>
+            <input class="input" id="fDetailLocation" type="text" maxlength="40" placeholder="例如：三楼自习区靠窗座位、205 教室后排" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fDesc">详细描述 <em>*</em></label>
+          <textarea class="textarea" id="fDesc" maxlength="400" placeholder="请说明发现或丢失的经过、物品大致情况，方便核对"></textarea>
+          <div class="field-error" data-for="fDesc">请补充描述，至少 10 个字</div>
+        </div>
+
+        <div class="field">
+          <label for="fFeatures">物品特征（认领核验关键） <em>*</em></label>
+          <input class="input" id="fFeatures" type="text" maxlength="80" placeholder="用顿号分隔，例如：深蓝色卡套、内有借书凭条、卡号尾号1906" autocomplete="off">
+          <div class="hint">只写失主才知道的细节，既能提高匹配率，也能防止冒领。</div>
+          <div class="field-error" data-for="fFeatures">请填写至少一项物品特征</div>
+        </div>
+
+        <div class="field">
+          <label for="fImage">物品图片（可选）</label>
+          <label class="upload" for="fImage">
+            <span class="upload-box" id="uploadBox">＋</span>
+            <span class="upload-text">
+              <b>点击上传图片，单张不超过 2MB</b>
+              <span id="uploadTip">图片仅保存在本地浏览器，不会上传到服务器</span>
+            </span>
+          </label>
+          <input class="hidden" id="fImage" type="file" accept="image/*">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fContactName">联系人 / 保管方 <em>*</em></label>
+            <input class="input" id="fContactName" type="text" maxlength="20" placeholder="例如：李同学 / 图书馆服务台" autocomplete="off">
+            <div class="field-error" data-for="fContactName">请填写联系人</div>
+          </div>
+          <div class="field">
+            <label for="fContactPhone">联系方式 <em>*</em></label>
+            <input class="input" id="fContactPhone" type="text" maxlength="20" placeholder="例如：138****6621 或 内线 8216" autocomplete="off">
+            <div class="hint">为保护隐私，建议填写脱敏号码或校内内线。</div>
+            <div class="field-error" data-for="fContactPhone">请填写可联系的方式</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fWechat">微信号（可选）</label>
+          <input class="input" id="fWechat" type="text" maxlength="30" placeholder="选填，建议同样做部分打码" autocomplete="off">
+        </div>
+
+        <div class="field" style="margin-bottom:8px">
+          <label style="display:flex;gap:9px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--muted);line-height:1.8">
+            <input type="checkbox" id="fAgree" style="margin-top:4px">
+            <span>我确认信息真实，不包含完整身份证号、完整手机号等敏感信息，并同意按平台规范进行线下核验交接。</span>
+          </label>
+          <div class="field-error" data-for="fAgree">请先勾选确认</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <button class="btn btn-primary" type="submit" style="flex:1">提交发布</button>
+          <button class="btn btn-line" type="reset" id="resetFormBtn">清空重填</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 预览 -->
+    <aside class="preview-card">
+      <div class="panel">
+        <div class="preview-head">信息预览</div>
+        <div class="preview-body">
+          <div id="previewBox" style="pointer-events:none"></div>
+        </div>
+        <div class="preview-tip">以上为列表页展示效果，填写时实时更新</div>
+        <div class="checklist">
+          <b>发布前请确认</b>
+          1. 请勿填写完整身份证号、完整手机号等敏感信息；<br>
+          2. 物品特征尽量写独有细节，便于核验；<br>
+          3. 贵重物品建议直接交至保卫处值班室保管；<br>
+          4. 发布后可在「我的记录」中标记已找回或删除。
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/publish.js"></script>
+</body>
+</html>

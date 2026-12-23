@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf1fb"/>
+      <stop offset="1" stop-color="#dde8f7"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b4a6f"/>
+      <stop offset="1" stop-color="#14395a"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#1b4a6f" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg)"/>
+  <circle cx="70" cy="70" r="86" fill="#dfe9f8" opacity="0.75"/>
+  <circle cx="412" cy="300" r="110" fill="#e6eefb" opacity="0.85"/>
+  <circle cx="390" cy="70" r="52" fill="#e9f0fc" opacity="0.7"/>
+  <ellipse cx="240" cy="300" rx="120" ry="16" fill="#1b4a6f" opacity="0.08"/>
+  <g filter="url(#sh)">
+
+  <g transform="rotate(-4 240 190)">
+    <rect x="104" y="166" width="118" height="86" rx="30" fill="#ffffff" stroke="#14395a" stroke-width="12"/>
+    <rect x="258" y="166" width="118" height="86" rx="30" fill="#ffffff" stroke="#14395a" stroke-width="12"/>
+    <path d="M222 196h36" stroke="#14395a" stroke-width="12"/>
+    <path d="M104 190l-34-16" stroke="#14395a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M376 190l34-16" stroke="#14395a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M128 182l24 0" stroke="#cfe0f2" stroke-width="6" opacity="0.9"/>
+    <path d="M282 182l24 0" stroke="#cfe0f2" stroke-width="6" opacity="0.9"/>
+  </g>
+  </g>
+</svg>
